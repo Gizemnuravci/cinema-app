@@ -1,0 +1,80 @@
+.carousel-section {
+  padding: var(--spacing-lg) 0 var(--spacing-sm);
+}
+
+.carousel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.carousel-title {
+  font-size: 26px; /* Büyütüldü */
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.carousel-link {
+  font-size: 14px; /* Büyütüldü */
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.carousel-container {
+  display: flex;
+  gap: var(--spacing-md);
+  padding: 0 var(--spacing-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.movie-card {
+  flex: 0 0 140px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.movie-poster-wrapper {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.movie-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.movie-poster-wrapper:active .movie-poster {
+  transform: scale(1.05);
+}
+
+
+.movie-info {
+  margin-top: 4px;
+}
+
+.movie-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  min-height: 36px; /* İsimler farklı uzunlukta olsa bile kartları hizala */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.movie-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+}

@@ -1,0 +1,305 @@
+.booking-container {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  padding-bottom: 40px;
+}
+
+.booking-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-sm) var(--spacing-md);
+  z-index: 100;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.booking-movie-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.booking-content {
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.booking-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.dates-container {
+  display: flex;
+  gap: var(--spacing-sm);
+  overflow-x: auto;
+  padding-bottom: 5px;
+}
+
+.date-box {
+  min-width: 60px;
+  padding: 12px 8px;
+  border-radius: var(--border-radius-md);
+  background-color: var(--surface-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.date-box.active {
+  background-color: rgba(0, 240, 255, 0.1);
+  border-color: var(--primary-color);
+}
+
+.date-month {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.date-box.active .date-month { color: var(--primary-color); }
+
+.date-day {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Screen */
+.screen-indicator {
+  width: 100%;
+  height: 30px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent);
+  border-top-left-radius: 50%;
+  border-top-right-radius: 50%;
+  border-top: 2px solid var(--primary-color);
+  box-shadow: 0 -5px 15px var(--primary-glow);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 4px;
+  padding-bottom: 5px;
+  margin-bottom: var(--spacing-md);
+}
+
+/* Seats */
+.seats-container {
+  align-items: center;
+  gap: 12px;
+}
+
+.seat-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.seat {
+  width: 24px;
+  height: 24px;
+  background-color: var(--surface-light);
+  border-radius: 4px 4px 8px 8px; /* koltuk seklini animsatir */
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.seat:not(.occupied):hover {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.seat.selected {
+  background-color: var(--primary-color);
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.seat.occupied {
+  background-color: #333;
+  cursor: not-allowed;
+}
+
+.seat-legend {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-seat {
+  width: 16px;
+  height: 16px;
+  cursor: default;
+}
+
+/* Price */
+.price-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.price-amount {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary-color);
+}
+
+/* Payment */
+.payment-toggles {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.payment-toggle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--border-radius-pill);
+  background-color: var(--surface-light);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.payment-toggle.active {
+  background-color: rgba(255, 0, 122, 0.1);
+  border-color: var(--secondary-color); /* Magenta */
+  color: var(--secondary-color);
+}
+
+.payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  background-color: var(--surface-color);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-row {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.form-group.half {
+  flex: 1;
+}
+
+.form-group label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.form-group input {
+  background-color: var(--surface-light);
+  border: 1px solid transparent;
+  padding: 12px 16px;
+  border-radius: var(--border-radius-md);
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: var(--primary-color);
+}
+
+.form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: var(--spacing-sm) 0;
+}
+
+.form-checkbox label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Styling custom radio button */
+.form-checkbox input[type="radio"] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--text-muted);
+  outline: none;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+}
+
+.form-checkbox input[type="radio"]::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  box-shadow: inset 1em 1em var(--primary-color);
+}
+
+.form-checkbox input[type="radio"]:checked::before {
+  transform: scale(1);
+}
+.form-checkbox input[type="radio"]:checked {
+  border-color: var(--primary-color);
+}
+
+.checkout-btn {
+  margin-top: var(--spacing-sm);
+  padding: 16px;
+  font-size: 16px;
+  width: 100%;
+}
+
+.wallet-container {
+  background-color: var(--surface-color);
+  padding: var(--spacing-xl) var(--spacing-md);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.wallet-container p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
